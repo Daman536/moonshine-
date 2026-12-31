@@ -1,0 +1,89 @@
+default_mode: chat
+default_project: general
+provider:
+  type: openai_compatible
+  model: deepseek-flash
+  base_url: https://api.deepseek.com/v1
+  api_key_env: DEEPSEEK_API_KEY
+  api_version: 
+  timeout_seconds: 600
+  temperature: 0.2
+  reasoning_effort: 
+  reasoning_summary: 
+  structured_output_format: json_object
+  stream: true
+  max_context_tokens: 258000
+verification_provider:
+  inherit_from_main: true
+  type: offline
+  model: moonshine-basic
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY
+  api_version: 
+  timeout_seconds: 600
+  temperature: 0.2
+  reasoning_effort: 
+  reasoning_summary: 
+  structured_output_format: json_schema
+  stream: false
+  max_context_tokens: 258000
+archival_provider:
+  inherit_from_main: true
+  type: offline
+  model: moonshine-basic
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY
+  api_version: 
+  timeout_seconds: 600
+  temperature: 0.2
+  reasoning_effort: 
+  reasoning_summary: 
+  structured_output_format: json_schema
+  stream: false
+  max_context_tokens: 258000
+agent:
+  max_model_rounds: 12
+  max_tool_rounds: 8
+  max_tool_calls_per_round: 20
+  research_max_iterations: 100
+  research_final_report_enabled: true
+  research_final_report_retries: 3
+exposure:
+  tools_include: []
+  tools_exclude: []
+  skills_include: []
+  skills_exclude: []
+memory:
+  auto_extract: true
+  auto_extract_min_messages: 8
+  auto_extract_min_minutes: 15
+  auto_extract_background: true
+  auto_extract_max_workers: 1
+  session_search_limit: 5
+  knowledge_search_limit: 5
+  knowledge_vector_enabled: true
+  knowledge_vector_backend: auto
+  knowledge_embedding_provider: hashing
+  knowledge_embedding_model: text-embedding-3-small
+context:
+  system_prompt_token_budget: 1000
+  claude_md_token_budget: 1000
+  config_token_budget: 300
+  memory_index_lines: 200
+  memory_index_token_budget: 3000
+  project_context_token_budget: 500
+  project_rules_token_budget: 500
+  retrieval_summary_token_budget: 1200
+  history_compression_token_budget: 90000
+  history_compression_chunk_token_budget: 1500
+  compression_threshold_tokens: 200000
+  recent_raw_message_count: 6
+  compression_min_recent_messages: 3
+  compression_trigger_ratio: 0.5
+  pressure_warning_ratio: 0.85
+  pressure_critical_ratio: 0.95
+  tail_token_budget_ratio: 0.2
+  protect_first_message_count: 1
+  tool_output_prune_char_threshold: 240
+  tool_call_argument_prune_char_threshold: 500
+  overflow_retry_limit: 2

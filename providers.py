@@ -402,6 +402,7 @@ class OpenAIChatCompletionsProvider(BaseProvider):
         response_schema: Dict[str, object],
         schema_name: str,
         format_name: str,
+        stream: bool = False,
     ) -> Dict[str, object]:
         """Build a structured chat-completions payload for one output format."""
         response_format = None
@@ -426,6 +427,7 @@ class OpenAIChatCompletionsProvider(BaseProvider):
             messages=messages,
             tool_schemas=[],
             response_format=response_format,
+            stream=stream,
         )
 
     def _set_successful_structured_output_format(self, format_name: str) -> None:
@@ -691,21 +693,50 @@ class OpenAIChatCompletionsProvider(BaseProvider):
         format_index = 0
         format_name = format_order[format_index]
         initial_format_name = format_name
+        use_stream = bool(getattr(self, "stream", False))
         payload = self._build_structured_payload_for_format(
             system_prompt=system_prompt,
             messages=messages,
             response_schema=response_schema,
             schema_name=schema_name,
             format_name=format_name,
+            stream=use_stream,
         )
         attempts_remaining = self.max_retries + 1
         last_exc = None
         while attempts_remaining > 0:
             try:
                 request = self._make_request(payload, api_key)
-                with urlopen(request, timeout=self.timeout_seconds) as response:
-                    parsed_payload = json.loads(response.read().decode("utf-8"))
-                result = self._parse_structured_payload(parsed_payload, response_schema)
+                if use_stream:
+                    accumulated_parts: List[str] = []
+                    with urlopen(request, timeout=self.timeout_seconds) as response:
+                        for raw_line in response:
+                            line = raw_line.decode("utf-8", errors="replace").strip()
+                            if not line.startswith("data:"):
+                                continue
+                            data = line[5:].strip()
+                            if not data or data == "[DONE]":
+                                continue
+                            try:
+                                parsed_event = json.loads(data)
+                            except ValueError:
+                                continue
+                            choice = (parsed_event.get("choices") or [{}])[0]
+                            delta = choice.get("delta") or {}
+                            content_delta = delta.get("content")
+                            if isinstance(content_delta, str) and content_delta:
+                                accumulated_parts.append(content_delta)
+                    stream_text = "".join(accumulated_parts).strip()
+                    if not stream_text:
+                        raise ValueError("empty streamed structured response")
+                    result = _coerce_structured_payload(
+                        _parse_json_object_from_text(stream_text),
+                        response_schema,
+                    )
+                else:
+                    with urlopen(request, timeout=self.timeout_seconds) as response:
+                        parsed_payload = json.loads(response.read().decode("utf-8"))
+                    result = self._parse_structured_payload(parsed_payload, response_schema)
                 if format_name != initial_format_name or self.structured_output_format not in {"auto", format_name}:
                     self._set_successful_structured_output_format(format_name)
                 return result

@@ -1,0 +1,134 @@
+{
+ "anatomy": [
+  {
+   "k": 2,
+   "size_Rk": 8,
+   "size_inner": 4,
+   "n_tips": 0,
+   "n_pairs": 4,
+   "tip_inner_valence": {},
+   "pair_cell_inner_valence": {
+    "1": 8
+   },
+   "pair_cells_with_nonunit_inner_valence": 0
+  },
+  {
+   "k": 3,
+   "size_Rk": 12,
+   "size_inner": 12,
+   "n_tips": 4,
+   "n_pairs": 4,
+   "tip_inner_valence": {
+    "2": 4
+   },
+   "pair_cell_inner_valence": {
+    "1": 8
+   },
+   "pair_cells_with_nonunit_inner_valence": 0
+  },
+  {
+   "k": 4,
+   "size_Rk": 16,
+   "size_inner": 24,
+   "n_tips": 8,
+   "n_pairs": 4,
+   "tip_inner_valence": {
+    "2": 8
+   },
+   "pair_cell_inner_valence": {
+    "1": 8
+   },
+   "pair_cells_with_nonunit_inner_valence": 0
+  },
+  {
+   "k": 5,
+   "size_Rk": 20,
+   "size_inner": 40,
+   "n_tips": 12,
+   "n_pairs": 4,
+   "tip_inner_valence": {
+    "2": 12
+   },
+   "pair_cell_inner_valence": {
+    "1": 8
+   },
+   "pair_cells_with_nonunit_inner_valence": 0
+  }
+ ],
+ "deletion": [
+  {
+   "k": 2,
+   "A_k_minus_1": 2,
+   "A_k": 8,
+   "ratio": 4,
+   "n_configs": 7,
+   "n_distinct_S": 6,
+   "layers_contribution": {
+    "0": 2,
+    "2": 4,
+    "4": 2
+   },
+   "layers_n_sigma": {
+    "0": 1,
+    "2": 4,
+    "4": 2
+   },
+   "sum_equals_A_k": true
+  },
+  {
+   "k": 3,
+   "A_k_minus_1": 8,
+   "A_k": 64,
+   "ratio": 8,
+   "n_configs": 34,
+   "n_distinct_S": 33,
+   "layers_contribution": {
+    "4": 36,
+    "6": 24,
+    "8": 4
+   },
+   "layers_n_sigma": {
+    "4": 16,
+    "6": 16,
+    "8": 2
+   },
+   "sum_equals_A_k": true
+  },
+  {
+   "k": 4,
+   "A_k_minus_1": 64,
+   "A_k": 1024,
+   "ratio": 16,
+   "n_configs": 119,
+   "n_distinct_S": 118,
+   "layers_contribution": {
+    "8": 784,
+    "10": 224,
+    "12": 16
+   },
+   "layers_n_sigma": {
+    "8": 81,
+    "10": 36,
+    "12": 2
+   },
+   "sum_equals_A_k": true
+  }
+ ],
+ "k3_openable_distribution": {
+  "0": 2,
+  "1": 12,
+  "2": 2
+ },
+ "k4_tip_assignments": {
+  "valid": 81,
+  "distribution": {
+   "0": 47,
+   "1": 32,
+   "2": 2
+  }
+ },
+ "k5_tip_kinds": {
+  "(2, 1)": 8,
+  "(2, 2)": 4
+ }
+}

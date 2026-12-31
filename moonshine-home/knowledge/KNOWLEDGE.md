@@ -1,0 +1,8 @@
+# Moonshine Knowledge Index
+
+- [Lemma 4a: tensor/diagonal-coordinate structure of B_n (verified)](entries/conclusion-a9d3148fd8.md) - Statement: Let n >= 1, AZ(n) as above, W_n white, Bl_n black. Define A_n = {a in Z : |2a+1| <= n}, C_n = {c in Z : |2... [status: verified, project: aztec_improved]
+- [Lemma 1 (region structure of AZ(n)) verified: area, row range, widths, and colour balance](entries/conclusion-95a63205fa.md) - From workspace/lemma1_verified.md. Statement: AZ(n) = {(i,j) in Z^2 : |2i+1|+|2j+1| <= 2n}; W = {i+j even}, B = {i+j... [status: verified, project: aztec_improved]
+- [Lemma 1 region structure of AZ(n) verified](entries/conclusion-71ab3d5d95.md) - Statement: AZ(n) = {(i,j) in Z^2 : |2i+1| + |2j+1| <= 2n}; W = {i+j even}, B = {i+j odd}. Then (a) |AZ(n)| = 2n(n+1);... [status: verified, project: aztec_improved]
+- [Lemma 1 (region structure of AZ(n)) verified](entries/conclusion-46ccef9b04.md) - From workspace/lemma1_verified.md: Lemma 1 (region structure) is a verified_conclusion. It passed verify_correctness_... [status: verified, project: aztec_improved]
+- [Lemma 3 (corrected): the stated signing is a valid Pfaffian orientation of the Aztec diamond graph, so |det B_n| = A(n)](entries/conclusion-8f0b136b7b.md) - Statement. Let G_n be the Aztec diamond grid graph and B_n its signed biadjacency matrix with bipartition by parity o... [status: verified, project: aztec_improved]
+- [Structural rank deficiency of all four Kasteleyn block families: rank A_k = rank Ct_k = k, rank C_k = rank D_k = k, so every Gram matrix is singular](entries/conclusion-af7cd9419d.md) - Verified by exact rational computation (workspace/calculations/gram_nullspace.py, returncode 0, full output) for the... [status: verified, project: aztec_improved]

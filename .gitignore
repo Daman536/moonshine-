@@ -216,3 +216,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+ 
+# ===== Moonshine project additions ===== 
+moonshine-home/sessions/ 
+moonshine-home/databases/ 
+__pycache__/ 
+plans/_*.tar.gz 
+plans/_*_src/ 
+plans/_arxiv_search.xml 
+plans/_wiki_aztec.html 
+plans/_wiki_aztec.txt 
+plans/__pycache__/ 
+diff_full.txt 
+diff_17qB_current.txt 
+beji_vs_17qb.txt
+moonshine-home/config/credentials.json 
+moonshine-home/config/settings.json

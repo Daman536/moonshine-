@@ -1,0 +1,63 @@
+{
+  "builtin": [
+    {
+      "slug": "neural-network-functions-researcher",
+      "title": "Neural-Network-Functions Researcher",
+      "description": "Domain-specific research instructions for neural network function problems.",
+      "path": "D:\\人工智能与数学\\Moonshine\\moonshine-home\\agents\\builtin\\agent-neural-network-functions\\AGENT.md",
+      "source": "builtin",
+      "category": "builtin",
+      "tags": [
+        "research",
+        "math",
+        "neural-networks"
+      ],
+      "default": false
+    },
+    {
+      "slug": "moonshine-core",
+      "title": "Moonshine Core Agent",
+      "description": "Research-first agent profile for memory-backed mathematical and technical work.",
+      "path": "D:\\人工智能与数学\\Moonshine\\moonshine-home\\agents\\builtin\\moonshine-core\\AGENT.md",
+      "source": "builtin",
+      "category": "builtin",
+      "tags": [
+        "research",
+        "memory",
+        "math"
+      ],
+      "default": true
+    },
+    {
+      "slug": "research-control-loop",
+      "title": "Autonomous Mathematical Researcher",
+      "description": "Prompt instructions for long-running autonomous mathematical research.",
+      "path": "D:\\人工智能与数学\\Moonshine\\moonshine-home\\agents\\builtin\\research-control-loop\\AGENT.md",
+      "source": "builtin",
+      "category": "builtin",
+      "tags": [
+        "research",
+        "workflow",
+        "math"
+      ],
+      "default": false
+    }
+  ],
+  "installed": [
+    {
+      "slug": "aztec-researcher",
+      "title": "Aztec Tiling Researcher",
+      "description": "Research agent specialized for the Aztec diamond tiline-counting project with staged computational anchoring and structured proof discipline.",
+      "path": "D:\\人工智能与数学\\Moonshine\\moonshine-home\\agents\\installed\\aztec-researcher\\AGENT.md",
+      "source": "installed",
+      "category": "installed",
+      "tags": [
+        "research",
+        "workflow",
+        "combinatorics",
+        "aztec"
+      ],
+      "default": false
+    }
+  ]
+}
